@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Generator</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: #f3f4f6;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+        transition: 0.3s;
+      }
+
+      body.dark {
+        background: #111827;
+        color: white;
+      }
+
+      .container {
+        background: white;
+        width: 100%;
+        max-width: 420px;
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      body.dark .container {
+        background: #1f2933;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 15px;
+      }
+
+      input,
+      button {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 10px;
+        font-size: 15px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+
+      button {
+        background: #6366f1;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #4f46e5;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      #qrcode {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .toggle {
+        background: #10b981;
+      }
+
+      @media (max-width: 480px) {
+        .controls {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>QR Code Generator</h2>
+
+      <input type="text" id="text" placeholder="Enter text or URL" />
+
+      <div class="controls">
+        <input type="color" id="color" value="#000000" />
+        <input type="range" id="size" min="150" max="300" value="200" />
+      </div>
+
+      <div id="qrcode"></div>
+
+      <div class="actions">
+        <button onclick="downloadQR()">Download</button>
+        <button class="toggle" onclick="toggleDark()">Dark Mode</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
